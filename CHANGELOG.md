@@ -2,6 +2,13 @@
 
 ## unreleased
 
+### Breaking Changes
+
+- [fix] `mixins.line-clamp`: `$line-height` is now optional (default `null`) and no longer forced to `1`. Without it the
+  element keeps its own line height and `max-height` is `$clamp * 1lh`, so fluid or rem based line heights are not
+  overridden or cut off. **Migration:** callers that relied on the old `line-height: 1` and `max-height` in `em` pass
+  `$line-height: 1` explicitly. The docs no longer claim that Firefox is unsupported.
+
 - [build] `npm run release` now asks which release type (patch, minor, major) to make; `release:patch` added as the
   non-interactive variant.
 

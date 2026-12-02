@@ -118,16 +118,23 @@ graceful fallback on browsers that don't support it.
 }
 ```
 
-### `line-clamp($clamp, $line-height: 1)`
+### `line-clamp($clamp, $line-height: null)`
 
-Truncates text to `$clamp` lines using `-webkit-line-clamp`, computing `max-height` from `$clamp * $line-height`
-(in `em`). `$clamp` must be a positive, unitless number; `$line-height` must be a positive number. Webkit-only
-(Chrome, Edge, Safari) — not supported in Firefox.
+Truncates text to `$clamp` lines using `-webkit-line-clamp`. `$clamp` must be a positive, unitless number.
+
+Without `$line-height` the element keeps its own line height (also a fluid or rem based one) and `max-height` is
+`$clamp * 1lh`. With `$line-height` (a positive number) the mixin sets the line height and computes `max-height` from
+it in `em`. `-webkit-line-clamp` works in all modern browsers; the `lh` unit needs Chrome/Edge 109, Safari 16.4 or
+Firefox 120 — older browsers ignore `max-height` and rely on the clamp alone.
 
 ```scss
 @use '@valantic/scss-utils/mixins';
 
 .clamped-text {
+  @include mixins.line-clamp(3); // Clamp to 3 lines, keeps the line height of the element
+}
+
+.clamped-text-fixed {
   @include mixins.line-clamp(3, 1.5); // Clamp to 3 lines with line-height of 1.5
 }
 ```
